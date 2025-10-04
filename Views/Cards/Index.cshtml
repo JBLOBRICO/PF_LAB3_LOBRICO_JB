@@ -1,0 +1,56 @@
+﻿@model IEnumerable<PF_LAB3.Models.Card>
+
+@{
+    ViewData["Title"] = "Card Museum";
+}
+
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h2 class="fw-bold text-primary">Greed Island Card Museum</h2>
+    <a asp-action="Create" class="btn btn-success btn-lg rounded-3">+ Add New Card</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    @foreach (var card in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden hover-scale">
+                <img src="@card.ImageUrl" class="card-img-top" alt="@card.Name" style="height: 250px; object-fit: cover;">
+                <div class="card-body bg-light">
+                    <h5 class="card-title fw-bold">@card.Name</h5>
+                    <p class="card-text mt-2">@card.Description</p>
+                    <span class="badge @(card.Rarity == "Common" ? "bg-secondary" :
+                                        card.Rarity == "Rare" ? "bg-primary" :
+                                        card.Rarity == "Epic" ? "bg-warning text-dark" :
+                                        card.Rarity == "Legendary" ? "bg-danger" : "bg-dark")">
+                        @card.Rarity
+                    </span>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-sm btn-warning rounded-3">Edit</a>
+                    <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-sm btn-info rounded-3 text-white">View</a>
+                    <form asp-action="Delete" asp-route-id="@card.Id" method="post" onsubmit="return confirm('Are you sure?');">
+                        <button type="submit" class="btn btn-sm btn-danger rounded-3">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Styles directly in the page to avoid Razor section errors -->
+<style>
+    .hover-scale {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .hover-scale:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+    .badge {
+        font-weight: 500;
+        padding: 0.4em 0.7em;
+        font-size: 0.8rem;
+    }
+</style>

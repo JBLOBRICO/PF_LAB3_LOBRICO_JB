@@ -1,0 +1,18 @@
+﻿@model PF_LAB3.Models.Card
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Card Details</h1>
+
+<div class="card" style="width: 18rem;">
+    <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Name">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text"><strong>Rarity:</strong> @Model.Rarity</p>
+        <p class="card-text">@Model.Description</p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model PF_LAB3.Models.Card
+
+@{
+    ViewData["Title"] = "Add New Card";
+}
+
+<div class="card shadow-lg rounded-4 mx-auto mt-5" style="max-width: 600px;">
+    <div class="card-header bg-success text-white text-center fs-5 fw-bold">
+        Add New Card
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control rounded-3" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Rarity" class="form-label"></label>
+                <input asp-for="Rarity" class="form-control rounded-3" />
+                <span asp-validation-for="Rarity" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ImageUrl" class="form-label"></label>
+                <input asp-for="ImageUrl" class="form-control rounded-3" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control rounded-3" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-success rounded-3">Save</button>
+                <a asp-action="Index" class="btn btn-secondary rounded-3">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
